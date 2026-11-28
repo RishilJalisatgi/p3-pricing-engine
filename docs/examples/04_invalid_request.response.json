@@ -1,0 +1,17 @@
+{
+  "status": 422,
+  "body": {
+    "error": "validation_failed",
+    "message": "The request is invalid; see details.",
+    "details": [
+      {
+        "field": "cart.lines.0.unit_price",
+        "message": "Input should be a valid integer"
+      },
+      {
+        "field": "rules.0.percentage_discount",
+        "message": "percent must be > 0 and <= 100"
+      }
+    ]
+  }
+}

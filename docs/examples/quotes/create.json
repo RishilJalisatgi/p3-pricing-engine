@@ -1,0 +1,9 @@
+{
+  "cart": {
+    "priced_at": "2026-11-28T10:00:00Z",
+    "lines": [
+      {"sku": "shirt", "unit_price": 2000, "qty": 2},
+      {"sku": "cap", "unit_price": 1000, "qty": 1}
+    ]
+  }
+}

@@ -1,0 +1,898 @@
+[
+ {
+  "id": "G01",
+  "name": "percentage discount on an item",
+  "tags": [
+   "percentage",
+   "item"
+  ],
+  "note": "shirt 2x2000 + cap 1000 = 5000. 25% of 2000 = 500 per shirt -> 1000. Total 4000.",
+  "rules": [
+   {
+    "id": "P",
+    "type": "percentage_discount",
+    "target": {
+     "sku": "shirt"
+    },
+    "percent": 25
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 4000,
+   "applied": [
+    "P"
+   ],
+   "rejected": {}
+  }
+ },
+ {
+  "id": "G02",
+  "name": "percentage on category, half-up rounding",
+  "tags": [
+   "percentage",
+   "category",
+   "rounding"
+  ],
+  "note": "125+999+500=1624. Tops: 10% of 125 = 12.5 -> 13; 10% of 999 = 99.9 -> 100; discount 113. Total 1511.",
+  "rules": [
+   {
+    "id": "P",
+    "type": "percentage_discount",
+    "target": {
+     "category": "tops"
+    },
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "unit_price": 125,
+     "qty": 1,
+     "category": "tops"
+    },
+    {
+     "sku": "b",
+     "unit_price": 999,
+     "qty": 1,
+     "category": "tops"
+    },
+    {
+     "sku": "c",
+     "unit_price": 500,
+     "qty": 1,
+     "category": "shoes"
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 1511,
+   "applied": [
+    "P"
+   ],
+   "rejected": {}
+  }
+ },
+ {
+  "id": "G03",
+  "name": "fixed discount on an item (per unit)",
+  "tags": [
+   "fixed",
+   "item"
+  ],
+  "note": "cap 3x1000 = 3000. 300 off each of 3 units = 900. Total 2100.",
+  "rules": [
+   {
+    "id": "F",
+    "type": "fixed_discount",
+    "target": {
+     "sku": "cap"
+    },
+    "amount": 300
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "cap",
+     "unit_price": 1000,
+     "qty": 3
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 2100,
+   "applied": [
+    "F"
+   ],
+   "rejected": {}
+  }
+ },
+ {
+  "id": "G04",
+  "name": "fixed discount on category is capped at unit price",
+  "tags": [
+   "fixed",
+   "category",
+   "item-usage"
+  ],
+  "note": "pen 2x200 (stationery) + book 1500 = 1900. 500 off capped to 200 per pen -> 400. Total 1500.",
+  "rules": [
+   {
+    "id": "F",
+    "type": "fixed_discount",
+    "target": {
+     "category": "stationery"
+    },
+    "amount": 500
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "pen",
+     "unit_price": 200,
+     "qty": 2,
+     "category": "stationery"
+    },
+    {
+     "sku": "book",
+     "unit_price": 1500,
+     "qty": 1,
+     "category": "books"
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 1500,
+   "applied": [
+    "F"
+   ],
+   "rejected": {}
+  }
+ },
+ {
+  "id": "G05",
+  "name": "buy 2 shirts get a cap free",
+  "tags": [
+   "buy_x_get_y"
+  ],
+  "note": "5000 subtotal. One group: 2 shirts + cap, cap 1000 free. Total 4000.",
+  "rules": [
+   {
+    "id": "X",
+    "type": "buy_x_get_y",
+    "buy": {
+     "sku": "shirt",
+     "qty": 2
+    },
+    "get": {
+     "sku": "cap",
+     "qty": 1
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 4000,
+   "applied": [
+    "X"
+   ],
+   "rejected": {}
+  }
+ },
+ {
+  "id": "G06",
+  "name": "buy x get y repeats; cheapest cap is free first",
+  "tags": [
+   "buy_x_get_y",
+   "repeat",
+   "cheapest"
+  ],
+  "note": "4 shirts 8000 + capA 1500 + capB 1000 = 10500. Group1 frees cheapest cap (1000), group2 frees the other (1500): 2500 saved. Total 8000.",
+  "rules": [
+   {
+    "id": "X",
+    "type": "buy_x_get_y",
+    "buy": {
+     "sku": "shirt",
+     "qty": 2
+    },
+    "get": {
+     "sku": "cap",
+     "qty": 1
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 4
+    },
+    {
+     "sku": "cap",
+     "unit_price": 1500,
+     "qty": 1,
+     "line_id": "capA"
+    },
+    {
+     "sku": "cap",
+     "unit_price": 1000,
+     "qty": 1,
+     "line_id": "capB"
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 8000,
+   "applied": [
+    "X"
+   ],
+   "rejected": {}
+  }
+ },
+ {
+  "id": "G07",
+  "name": "buy 2 get 1 cheapest free within one category",
+  "tags": [
+   "buy_x_get_y",
+   "shared-pool",
+   "cheapest"
+  ],
+  "note": "tee1 2x2000 + tee2 1000 = 5000. Group of 3 tees, cheapest (1000) free. Total 4000.",
+  "rules": [
+   {
+    "id": "X",
+    "type": "buy_x_get_y",
+    "buy": {
+     "category": "tees",
+     "qty": 2
+    },
+    "get": {
+     "category": "tees",
+     "qty": 1
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "tee1",
+     "unit_price": 2000,
+     "qty": 2,
+     "category": "tees"
+    },
+    {
+     "sku": "tee2",
+     "unit_price": 1000,
+     "qty": 1,
+     "category": "tees"
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 4000,
+   "applied": [
+    "X"
+   ],
+   "rejected": {}
+  }
+ },
+ {
+  "id": "G08",
+  "name": "bundle price (shirt + cap for 2500)",
+  "tags": [
+   "bundle"
+  ],
+  "note": "5000 subtotal. One bundle: 2000+1000=3000 sold for 2500, saves 500. Total 4500.",
+  "rules": [
+   {
+    "id": "D",
+    "type": "bundle_price",
+    "items": [
+     {
+      "sku": "shirt",
+      "qty": 1
+     },
+     {
+      "sku": "cap",
+      "qty": 1
+     }
+    ],
+    "price": 2500
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 4500,
+   "applied": [
+    "D"
+   ],
+   "rejected": {}
+  }
+ },
+ {
+  "id": "G09",
+  "name": "bundle repeats while units allow",
+  "tags": [
+   "bundle",
+   "repeat"
+  ],
+  "note": "shirt 2x2000 + cap 2x1000 = 6000. Two bundles at 2500 save 500 each = 1000. Total 5000.",
+  "rules": [
+   {
+    "id": "D",
+    "type": "bundle_price",
+    "items": [
+     {
+      "sku": "shirt",
+      "qty": 1
+     },
+     {
+      "sku": "cap",
+      "qty": 1
+     }
+    ],
+    "price": 2500
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "unit_price": 1000,
+     "qty": 2
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 5000,
+   "applied": [
+    "D"
+   ],
+   "rejected": {}
+  }
+ },
+ {
+  "id": "G10",
+  "name": "bundle priced above list is not applied",
+  "tags": [
+   "bundle",
+   "eligibility"
+  ],
+  "note": "shirt 2000 + cap 1000 = 3000; bundle price 3000 saves nothing. Total 3000.",
+  "rules": [
+   {
+    "id": "D",
+    "type": "bundle_price",
+    "items": [
+     {
+      "sku": "shirt",
+      "qty": 1
+     },
+     {
+      "sku": "cap",
+      "qty": 1
+     }
+    ],
+    "price": 3000
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 1
+    },
+    {
+     "sku": "cap",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 3000,
+   "applied": [],
+   "rejected": {
+    "D": "no_beneficial_application"
+   }
+  }
+ },
+ {
+  "id": "G11",
+  "name": "order-level spend threshold met",
+  "tags": [
+   "order_threshold",
+   "order-level"
+  ],
+  "note": "Cart 6000 >= 5000. 10% of 6000 = 600. Total 5400.",
+  "rules": [
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 5000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "unit_price": 6000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 5400,
+   "applied": [
+    "T"
+   ],
+   "rejected": {},
+   "line_payable": [
+    5400
+   ]
+  }
+ },
+ {
+  "id": "G12",
+  "name": "order-level spend threshold not met",
+  "tags": [
+   "order_threshold",
+   "eligibility"
+  ],
+  "note": "Cart 4000 < 5000: no discount. Total 4000.",
+  "rules": [
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 5000,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "unit_price": 4000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 4000,
+   "applied": [],
+   "rejected": {
+    "T": "threshold_not_met"
+   }
+  }
+ },
+ {
+  "id": "G13",
+  "name": "exclusivity group: only the better of P and Q applies",
+  "tags": [
+   "exclusivity"
+  ],
+  "note": "shirt 2x2000 + cap 1000 = 5000. Q (15%) saves 300 per shirt = 600; P (10%) would save 400. Same group -> Q only. Total 4400.",
+  "rules": [
+   {
+    "id": "P",
+    "type": "percentage_discount",
+    "target": {
+     "sku": "shirt"
+    },
+    "percent": 10,
+    "exclusivity_group": "g"
+   },
+   {
+    "id": "Q",
+    "type": "percentage_discount",
+    "target": {
+     "sku": "shirt"
+    },
+    "percent": 15,
+    "exclusivity_group": "g"
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 4400,
+   "applied": [
+    "Q"
+   ],
+   "rejected": {
+    "P": "exclusive_with:Q"
+   },
+   "line_payable": [
+    3400,
+    1000
+   ]
+  }
+ },
+ {
+  "id": "G14",
+  "name": "item-level usage: one unit cannot take two non-stackable promotions",
+  "tags": [
+   "item-usage"
+  ],
+  "note": "shirt 2000. A 50% = 1000 off; B fixed 600 off. Unit usable once -> best is A. Total 1000.",
+  "rules": [
+   {
+    "id": "A",
+    "type": "percentage_discount",
+    "target": {
+     "sku": "shirt"
+    },
+    "percent": 50
+   },
+   {
+    "id": "B",
+    "type": "fixed_discount",
+    "target": {
+     "sku": "shirt"
+    },
+    "amount": 600
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 1000,
+   "applied": [
+    "A"
+   ],
+   "rejected": {
+    "B": "worse_total"
+   }
+  }
+ },
+ {
+  "id": "G15",
+  "name": "stacking: stackable 10% on top of a non-stackable 40%",
+  "tags": [
+   "stacking"
+  ],
+  "note": "Y 40%: shirts 2000 -> 1200. S (stackable) 10% of remaining 1200 = 120 -> 1080 each. 2x1080 + cap 1000 = 3160.",
+  "rules": [
+   {
+    "id": "Y",
+    "type": "percentage_discount",
+    "target": {
+     "sku": "shirt"
+    },
+    "percent": 40
+   },
+   {
+    "id": "S",
+    "type": "percentage_discount",
+    "target": {
+     "sku": "shirt"
+    },
+    "percent": 10,
+    "stackable": true
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 3160,
+   "applied": [
+    "S",
+    "Y"
+   ],
+   "rejected": {}
+  }
+ },
+ {
+  "id": "G16",
+  "name": "interaction: a stackable discount would break an order threshold",
+  "tags": [
+   "stacking",
+   "order_threshold",
+   "interaction"
+  ],
+  "note": "5000. S 10% on shirts saves 400 -> 4600 < 4800 so threshold T (500 off) fails: total 4600. Without S, T applies: 4500. Best 4500, S rejected.",
+  "rules": [
+   {
+    "id": "S",
+    "type": "percentage_discount",
+    "target": {
+     "sku": "shirt"
+    },
+    "percent": 10,
+    "stackable": true
+   },
+   {
+    "id": "T",
+    "type": "order_threshold",
+    "min_spend": 4800,
+    "amount": 500
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 2
+    },
+    {
+     "sku": "cap",
+     "unit_price": 1000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z"
+  },
+  "expected": {
+   "total": 4500,
+   "applied": [
+    "T"
+   ],
+   "rejected": {
+    "S": "worse_total"
+   }
+  }
+ },
+ {
+  "id": "G17",
+  "name": "nth visit: customer on the 3rd visit gets 10% off the order",
+  "tags": [
+   "nth_visit",
+   "order-level"
+  ],
+  "note": "Visits=3 matches N (n=3): 10% of 5000 = 500. M needs visit 5: ineligible. Total 4500.",
+  "rules": [
+   {
+    "id": "N",
+    "type": "nth_visit",
+    "n": 3,
+    "percent": 10
+   },
+   {
+    "id": "M",
+    "type": "nth_visit",
+    "n": 5,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "unit_price": 5000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z",
+   "customer": {
+    "customer_id": "c1",
+    "visits_this_month": 3
+   }
+  },
+  "expected": {
+   "total": 4500,
+   "applied": [
+    "N"
+   ],
+   "rejected": {
+    "M": "ineligible"
+   }
+  }
+ },
+ {
+  "id": "G18",
+  "name": "nth visit: wrong visit number is ineligible",
+  "tags": [
+   "nth_visit",
+   "eligibility"
+  ],
+  "note": "Visits=2 but N needs 3: no discount. Total 5000.",
+  "rules": [
+   {
+    "id": "N",
+    "type": "nth_visit",
+    "n": 3,
+    "percent": 10
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "a",
+     "unit_price": 5000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z",
+   "customer": {
+    "customer_id": "c1",
+    "visits_this_month": 2
+   }
+  },
+  "expected": {
+   "total": 5000,
+   "applied": [],
+   "rejected": {
+    "N": "ineligible"
+   }
+  }
+ },
+ {
+  "id": "G19",
+  "name": "once per 30 days: first redemption is allowed",
+  "tags": [
+   "once_per_30_days"
+  ],
+  "note": "No prior redemption. 20% of 2000 = 400. Total 1600.",
+  "rules": [
+   {
+    "id": "O",
+    "type": "once_per_30_days",
+    "percent": 20,
+    "target": {
+     "sku": "shirt"
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z",
+   "customer": {
+    "customer_id": "c1"
+   }
+  },
+  "expected": {
+   "total": 1600,
+   "applied": [
+    "O"
+   ],
+   "rejected": {}
+  }
+ },
+ {
+  "id": "G20",
+  "name": "once per 30 days: redeemed 10 days ago -> priced without the offer",
+  "tags": [
+   "once_per_30_days",
+   "eligibility"
+  ],
+  "note": "Last redemption 2026-11-18, 10 days before pricing (<30): offer rejected, trace explains. Total 2000.",
+  "rules": [
+   {
+    "id": "O",
+    "type": "once_per_30_days",
+    "percent": 20,
+    "target": {
+     "sku": "shirt"
+    }
+   }
+  ],
+  "cart": {
+   "lines": [
+    {
+     "sku": "shirt",
+     "unit_price": 2000,
+     "qty": 1
+    }
+   ],
+   "priced_at": "2026-11-28T10:00:00Z",
+   "customer": {
+    "customer_id": "c1",
+    "redemptions": {
+     "O": "2026-11-18T10:00:00Z"
+    }
+   }
+  },
+  "expected": {
+   "total": 2000,
+   "applied": [],
+   "rejected": {
+    "O": "ineligible"
+   }
+  }
+ }
+]

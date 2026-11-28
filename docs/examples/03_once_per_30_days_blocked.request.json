@@ -1,0 +1,34 @@
+{
+  "cart": {
+    "priced_at": "2026-11-28T10:00:00Z",
+    "customer": {
+      "customer_id": "c1",
+      "visits_this_month": 3,
+      "redemptions": {
+        "WELCOME": "2026-11-18T10:00:00Z"
+      }
+    },
+    "lines": [
+      {
+        "sku": "shirt",
+        "unit_price": 2000
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "WELCOME",
+      "type": "once_per_30_days",
+      "percent": 20,
+      "target": {
+        "sku": "shirt"
+      }
+    },
+    {
+      "id": "VISIT3",
+      "type": "nth_visit",
+      "n": 3,
+      "percent": 10
+    }
+  ]
+}

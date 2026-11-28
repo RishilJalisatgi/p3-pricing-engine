@@ -1,0 +1,46 @@
+{
+  "rule_set_version": "2026-11",
+  "cart": {
+    "priced_at": "2026-11-28T10:00:00Z",
+    "lines": [
+      {
+        "sku": "a",
+        "unit_price": 1000
+      },
+      {
+        "sku": "b",
+        "unit_price": 1000
+      },
+      {
+        "sku": "c",
+        "unit_price": 1000
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "P",
+      "type": "percentage_discount",
+      "target": {
+        "sku": "a"
+      },
+      "percent": 10,
+      "exclusivity_group": "g"
+    },
+    {
+      "id": "Q",
+      "type": "percentage_discount",
+      "target": {
+        "sku": "a"
+      },
+      "percent": 15,
+      "exclusivity_group": "g"
+    },
+    {
+      "id": "SPEND",
+      "type": "order_threshold",
+      "min_spend": 2000,
+      "amount": 1000
+    }
+  ]
+}

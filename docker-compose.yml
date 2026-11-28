@@ -1,0 +1,39 @@
+# Level 2 topology: PostgreSQL + two stateless API replicas sharing it.
+# api1 -> http://localhost:8000   api2 -> http://localhost:8001
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: p3
+      POSTGRES_PASSWORD: p3
+      POSTGRES_DB: p3
+    ports:
+      - "5432:5432"        # for local tests/psql; remove in production
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U p3 -d p3"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  api1: &api
+    build: .
+    environment:
+      DATABASE_URL: postgresql://p3:p3@postgres:5432/p3
+      ACTIVE_POLL_MS: "200"    # how often a replica adopts a rule-set version published elsewhere
+      CLAIM_TTL_SECONDS: "300" # reservation TTL for abandoned orders before once-per-30-days claims expire
+    depends_on:
+      postgres:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
+
+  api2:
+    <<: *api
+    ports:
+      - "8001:8000"
+
+volumes:
+  pgdata:

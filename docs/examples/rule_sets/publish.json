@@ -1,0 +1,6 @@
+{
+  "note": "launch",
+  "rules": [
+    {"id": "Y", "type": "percentage_discount", "target": {"sku": "shirt"}, "percent": 40}
+  ]
+}
