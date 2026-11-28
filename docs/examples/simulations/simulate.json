@@ -1,0 +1,9 @@
+{
+  "draft_rules": [
+    {"id": "SHIRT50", "type": "percentage_discount", "target": {"sku": "shirt"}, "percent": 50}
+  ],
+  "last_days": 7,
+  "limit": 5000,
+  "top_n": 5,
+  "include_orders": false
+}

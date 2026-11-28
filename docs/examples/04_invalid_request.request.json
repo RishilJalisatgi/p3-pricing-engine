@@ -1,0 +1,22 @@
+{
+  "cart": {
+    "priced_at": "2026-11-28T10:00:00Z",
+    "lines": [
+      {
+        "sku": "a",
+        "unit_price": 10.5,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "P",
+      "type": "percentage_discount",
+      "target": {
+        "sku": "a"
+      },
+      "percent": 0
+    }
+  ]
+}
