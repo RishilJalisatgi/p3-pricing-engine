@@ -1,0 +1,42 @@
+{
+  "status": 200,
+  "body": {
+    "optimal": true,
+    "subtotal": 2000,
+    "final_discount": 200,
+    "final_total": 1800,
+    "applied": [
+      {
+        "rule": "VISIT3",
+        "kind": "order",
+        "units": [],
+        "saving": 200
+      }
+    ],
+    "rejected": [
+      {
+        "rule": "WELCOME",
+        "reason": "ineligible",
+        "detail": "already_redeemed_2026-11-18T10:00:00+00:00_within_30_days"
+      }
+    ],
+    "lines": [
+      {
+        "line_id": "shirt",
+        "list_amount": 2000,
+        "item_discount": 0,
+        "order_discount": 200,
+        "discount": 200,
+        "payable": 1800
+      }
+    ],
+    "order_allocations": [
+      {
+        "rule": "VISIT3",
+        "by_line": {
+          "shirt": 200
+        }
+      }
+    ]
+  }
+}

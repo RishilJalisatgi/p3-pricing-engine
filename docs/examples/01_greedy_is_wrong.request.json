@@ -1,0 +1,40 @@
+{
+  "rule_set_version": 12,
+  "cart": {
+    "priced_at": "2026-11-28T10:00:00Z",
+    "lines": [
+      {
+        "sku": "shirt",
+        "unit_price": 2000,
+        "qty": 2
+      },
+      {
+        "sku": "cap",
+        "unit_price": 1000,
+        "qty": 1
+      }
+    ]
+  },
+  "rules": [
+    {
+      "id": "X",
+      "type": "buy_x_get_y",
+      "buy": {
+        "sku": "shirt",
+        "qty": 2
+      },
+      "get": {
+        "sku": "cap",
+        "qty": 1
+      }
+    },
+    {
+      "id": "Y",
+      "type": "percentage_discount",
+      "target": {
+        "sku": "shirt"
+      },
+      "percent": 40
+    }
+  ]
+}

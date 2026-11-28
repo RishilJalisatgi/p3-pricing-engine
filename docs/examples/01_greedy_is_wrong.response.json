@@ -1,0 +1,47 @@
+{
+  "status": 200,
+  "body": {
+    "version": 12,
+    "optimal": true,
+    "subtotal": 5000,
+    "final_discount": 1600,
+    "final_total": 3400,
+    "applied": [
+      {
+        "rule": "Y",
+        "kind": "unit",
+        "units": [
+          "shirt#1",
+          "shirt#2"
+        ],
+        "saving": 1600
+      }
+    ],
+    "rejected": [
+      {
+        "rule": "X",
+        "reason": "worse_total",
+        "detail": "best_total_with_rule=4000;units_consumed_by=Y"
+      }
+    ],
+    "lines": [
+      {
+        "line_id": "shirt",
+        "list_amount": 4000,
+        "item_discount": 1600,
+        "order_discount": 0,
+        "discount": 1600,
+        "payable": 2400
+      },
+      {
+        "line_id": "cap",
+        "list_amount": 1000,
+        "item_discount": 0,
+        "order_discount": 0,
+        "discount": 0,
+        "payable": 1000
+      }
+    ],
+    "order_allocations": []
+  }
+}

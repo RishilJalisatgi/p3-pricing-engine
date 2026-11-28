@@ -1,0 +1,68 @@
+{
+  "status": 200,
+  "body": {
+    "version": "2026-11",
+    "optimal": true,
+    "subtotal": 3000,
+    "final_discount": 1150,
+    "final_total": 1850,
+    "applied": [
+      {
+        "rule": "Q",
+        "kind": "unit",
+        "units": [
+          "a#1"
+        ],
+        "saving": 150
+      },
+      {
+        "rule": "SPEND",
+        "kind": "order",
+        "units": [],
+        "saving": 1000
+      }
+    ],
+    "rejected": [
+      {
+        "rule": "P",
+        "reason": "exclusive_with:Q"
+      }
+    ],
+    "lines": [
+      {
+        "line_id": "a",
+        "list_amount": 1000,
+        "item_discount": 150,
+        "order_discount": 298,
+        "discount": 448,
+        "payable": 552
+      },
+      {
+        "line_id": "b",
+        "list_amount": 1000,
+        "item_discount": 0,
+        "order_discount": 351,
+        "discount": 351,
+        "payable": 649
+      },
+      {
+        "line_id": "c",
+        "list_amount": 1000,
+        "item_discount": 0,
+        "order_discount": 351,
+        "discount": 351,
+        "payable": 649
+      }
+    ],
+    "order_allocations": [
+      {
+        "rule": "SPEND",
+        "by_line": {
+          "a": 298,
+          "b": 351,
+          "c": 351
+        }
+      }
+    ]
+  }
+}
